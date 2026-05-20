@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamara Brea · Web desde Instagram</title>
+  <meta name="description" content="Web profesional generada a partir del perfil de Instagram breafitt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07182f;
+      --surface: rgba(7, 24, 47, 0.94);
+      --surface-soft: rgba(255,255,255,.04);
+      --text: #f7efdc;
+      --muted: #c9b984;
+      --accent: #d4b35f;
+      --accent-soft: rgba(212,179,95,.18);
+      --border: rgba(212,179,95,.18);
+      --shadow: 0 32px 120px rgba(0,0,0,.32);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { min-height: 100vh; background: radial-gradient(circle at top, rgba(212,179,95,.12), transparent 28%), linear-gradient(180deg, #07182f 0%, #03111f 100%); color: var(--text); }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .page { width: min(1200px, calc(100% - 32px)); margin: 0 auto; padding: 120px 0 80px; }
+    header { position: fixed; inset: 0 0 auto; z-index: 20; width: 100%; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; background: rgba(10, 12, 20, .88); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .brand { font-family: 'Playfair Display', serif; font-size: 1.05rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text); text-shadow: 0 10px 30px rgba(0,0,0,.2); }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: .92rem; color: var(--muted); }
+    nav a:hover { color: var(--accent); }
+
+    .hero { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: start; padding: 40px 0 0; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top left, rgba(212,179,95,.08), transparent 28%), radial-gradient(circle at bottom right, rgba(212,179,95,.06), transparent 24%); pointer-events: none; }
+    .dna-graphic { position: absolute; right: -26px; top: 30px; width: 140px; height: 420px; opacity: .35; pointer-events: none; }
+    .hero-copy { max-width: 640px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: .18em; font-size: .8rem; margin-bottom: 18px; }
+    .eyebrow::before { content: ''; width: 38px; height: 1px; background: currentColor; display: inline-block; }
+    .hero-copy h1 { font-size: clamp(3.2rem, 4vw, 4.4rem); line-height: 0.95; letter-spacing: -.05em; margin-bottom: 22px; text-shadow: 0 14px 40px rgba(0,0,0,.22); }
+    .hero-copy p { color: var(--muted); font-size: 1.03rem; margin-bottom: 26px; max-width: 560px; }
+    .hero-copy .button-group { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 14px 24px; border-radius: 999px; border: 1px solid rgba(212,179,95,.35); background: rgba(16, 28, 58, .95); color: var(--text); font-weight: 600; transition: transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease; box-shadow: inset 0 0 0 1px rgba(212,179,95,.1); }
+    .button:hover { transform: translateY(-2px); border-color: rgba(212,179,95,.7); background: rgba(212,179,95,.14); box-shadow: 0 12px 30px rgba(212,179,95,.18); }
+    .hero-copy .highlight { color: var(--accent); font-weight: 700; }
+
+    .profile-card { position: relative; padding: 30px; border-radius: 38px; background: rgba(14, 21, 42, 0.92); border: 1px solid rgba(212,179,95,.16); box-shadow: 0 40px 110px rgba(0,0,0,.28); overflow: hidden; }
+    .profile-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top right, rgba(212,179,95,.16), transparent 24%); pointer-events: none; }
+    .profile-card-top { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+    .avatar-ring { width: 118px; height: 118px; padding: 6px; border-radius: 50%; background: conic-gradient(from 180deg, rgba(212,179,95,.76), rgba(212,179,95,.18), rgba(212,179,95,.76)); display: grid; place-items: center; }
+    .avatar { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid rgba(10,12,20,.96); background: #11131f; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-info { display: grid; gap: 12px; }
+    .name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .name-row h2 { font-size: 1.9rem; margin: 0; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(212,179,95,.14); color: #f6edd8; padding: 10px 14px; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+    .badge span { width: 14px; height: 14px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); color: var(--accent); font-size: .85rem; }
+    .profile-meta { display: grid; gap: 8px; color: var(--muted); font-size: .98rem; }
+    .profile-meta a { color: inherit; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+    .stat-card { padding: 18px 16px; background: rgba(255,255,255,.05); border-radius: 22px; border: 1px solid rgba(255,255,255,.08); text-align: center; }
+    .stat-card strong { display: block; font-size: 1.4rem; margin-bottom: 6px; }
+    .stat-card span { color: var(--muted); font-size: .95rem; }
+    .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+    .mini-grid img { width: 100%; height: 104px; object-fit: cover; border-radius: 18px; filter: saturate(1.05) contrast(1.05); }
+
+    .section { margin-top: 72px; }
+    .section-title { font-size: .95rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    .section-header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 28px; }
+    .section-header h2 { font-size: clamp(2rem, 3vw, 2.5rem); margin: 0; }
+    .card { background: rgba(10, 18, 38, .92); border: 1px solid rgba(212,179,95,.14); border-radius: 28px; padding: 28px; box-shadow: 0 24px 80px rgba(0,0,0,.24); }
+    .content-grid { display: grid; gap: 24px; }
+    .about-copy p { color: var(--muted); }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .pill { display: inline-flex; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--text); font-size: .95rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .gallery-card { border-radius: 26px; overflow: hidden; min-height: 260px; background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border: 1px solid rgba(255,255,255,.08); box-shadow: 0 26px 60px rgba(0,0,0,.18); transition: transform .25s ease; }
+    .gallery-card:hover { transform: translateY(-6px); border-color: rgba(165,227,142,.35); }
+    .stats-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .metric-card { padding: 28px; border-radius: 28px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); text-align: center; }
+    .metric-card strong { display: block; font-size: 2.3rem; margin-bottom: 12px; }
+    .metric-card span { color: var(--muted); font-size: .95rem; }
+    .contact-grid { display: grid; gap: 20px; }
+    .contact-card { display: grid; gap: 16px; padding: 28px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 28px; }
+    .contact-card a { color: var(--text); font-weight: 600; }
+    .footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(212,179,95,.18); color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; font-size: .92rem; }
+    .footer a { color: var(--accent); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .counter { color: var(--accent); font-size: 2.3rem; display: block; margin-bottom: 10px; }
+
+    .edit-toggle { position: fixed; bottom: 32px; right: 32px; z-index: 100; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #07182f; border: none; font-weight: 700; font-size: 1.2rem; cursor: pointer; box-shadow: 0 12px 40px rgba(212,179,95,.3); transition: transform .2s ease, box-shadow .2s ease; }
+    .edit-toggle:hover { transform: scale(1.1); box-shadow: 0 20px 50px rgba(212,179,95,.4); }
+    .edit-panel { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.8); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .edit-panel.open { display: flex; }
+    .edit-modal { background: var(--surface); border: 1px solid var(--border); border-radius: 32px; padding: 32px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 40px 120px rgba(0,0,0,.4); }
+    .edit-modal h2 { color: var(--accent); margin-bottom: 24px; font-size: 1.8rem; }
+    .edit-field { margin-bottom: 24px; }
+    .edit-field label { display: block; color: var(--muted); font-size: .9rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .08em; }
+    .edit-field input, .edit-field textarea { width: 100%; padding: 12px 16px; border: 1px solid var(--border); background: rgba(212,179,95,.08); color: var(--text); border-radius: 12px; font-family: inherit; font-size: .95rem; transition: border-color .2s ease; }
+    .edit-field input:focus, .edit-field textarea:focus { outline: none; border-color: var(--accent); background: rgba(212,179,95,.12); }
+    .edit-field textarea { resize: vertical; min-height: 80px; }
+    .edit-actions { display: flex; gap: 12px; margin-top: 28px; }
+    .edit-actions button { flex: 1; padding: 12px 20px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+    .edit-actions .save { background: var(--accent); color: #07182f; }
+    .edit-actions .save:hover { transform: translateY(-2px); background: #e6c77a; }
+    .edit-actions .close { background: rgba(255,255,255,.08); color: var(--text); border: 1px solid var(--border); }
+    .edit-actions .close:hover { background: rgba(255,255,255,.12); }
+
+    @media (max-width: 980px) { .hero { grid-template-columns: 1fr; } .stats-grid, .stats-panel { grid-template-columns: 1fr; } .edit-toggle { bottom: 20px; right: 20px; width: 48px; height: 48px; font-size: 1rem; } }
+    @media (max-width: 760px) { header { padding: 18px 20px; } .page { padding-top: 100px; } .section-header { flex-direction: column; align-items: flex-start; } .mini-grid, .gallery-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Tamara Brea</div>
+    <nav>
+      <a href="#about">Sobre mí</a>
+      <a href="#gallery">Galería</a>
+      <a href="#metrics">Métricas</a>
+      <a href="#contact">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="dna-graphic reveal" aria-hidden="true">
+        <svg viewBox="0 0 120 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs>
+            <linearGradient id="goldGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f8e0a3" />
+              <stop offset="100%" stop-color="#d4b35f" />
+            </linearGradient>
+          </defs>
+          <path d="M18 24C34 64 45 96 60 128C75 160 86 192 102 232" stroke="url(#goldGradient)" stroke-width="6" stroke-linecap="round" />
+          <path d="M102 24C86 64 75 96 60 128C45 160 34 192 18 232" stroke="url(#goldGradient)" stroke-width="6" stroke-linecap="round" />
+          <path d="M18 72C34 112 45 144 60 176C75 208 86 240 102 280" stroke="url(#goldGradient)" stroke-width="6" stroke-linecap="round" />
+          <path d="M102 72C86 112 75 144 60 176C45 208 34 240 18 280" stroke="url(#goldGradient)" stroke-width="6" stroke-linecap="round" />
+          <path d="M18 120C34 160 45 192 60 224C75 256 86 288 102 328" stroke="url(#goldGradient)" stroke-width="6" stroke-linecap="round" />
+          <path d="M102 120C86 160 75 192 60 224C45 256 34 288 18 328" stroke="url(#goldGradient)" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="hero-copy reveal">
+        <div class="eyebrow">Instagram → Web</div>
+        <h1>Tamara Brea / Fitness y Biohacking</h1>
+        <p>Coach holístico, fitness y biohacking para personas que buscan optimizar su energía, salud y rendimiento. Ofrezco acompañamiento y conciencia para realizar cambios sencillos con intención y base científica.</p>
+        <div class="button-group">
+          <a class="button" href="https://www.instagram.com/breafitt/" target="_blank">Ver Instagram</a>
+          <a class="button" href="#contact">Contactar</a>
+        </div>
+        <p class="highlight">323 seguidores en Instagram</p>
+      </div>
+
+      <aside class="profile-card reveal">
+        <div class="profile-card-top">
+          <div class="avatar-ring">
+            <div class="avatar">
+              <img src="assets/instagram/profile.jpg" alt="Foto de perfil de Tamara Brea" />
+            </div>
+          </div>
+          <div class="profile-info">
+            <div class="name-row">
+              <h2>Tamara Brea</h2>
+              <span class="badge"><span>✓</span> Verificado</span>
+            </div>
+            <div class="profile-meta">
+              <div><strong>@breafitt</strong></div>
+              <div>breafitt</div>
+              <div><a href="https://about.meta.com/" target="_blank">about.meta.com</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><strong>323</strong><span>Publicaciones</span></div>
+          <div class="stat-card"><strong>323</strong><span>Seguidores</span></div>
+          <div class="stat-card"><strong>323</strong><span>Seguidos</span></div>
+        </div>
+
+        <div class="mini-grid">
+          <div style="grid-column:1/-1;padding:28px;border-radius:22px;background:rgba(255,255,255,.06);color:var(--muted);text-align:center;">No hay fotos de posts descargadas. Agrega imágenes en <code>assets/instagram/</code> con nombres <code>post-1.jpg</code>, <code>post-2.jpg</code>, etc.</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="section reveal">
+      <div class="section-title">Sobre mí</div>
+      <div class="section-header"><h2>Tu perfil convertido en web premium</h2></div>
+      <div class="card about-copy">
+        <p>Soy coach holístico, fitness y biohacking para personas que quieren optimizar energía, salud y rendimiento. Acompaño con conciencia y herramientas simples para que los cambios sean sostenibles y con base científica.</p>
+        <div class="pill-list">
+          <span class="pill">breafitt</span>
+          <span class="pill">323 seguidores</span>
+          <span class="pill">323 publicaciones</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-title">Servicios</div>
+      <div class="section-header"><h2>Ofertas separadas y configuradas</h2></div>
+      <div class="content-grid">
+        <div class="card">
+          <h3>eBooks</h3>
+          <p>Guías prácticas y descargables para optimizar energía, nutrición y biohacking. Ideal para personas que quieren aprender a su propio ritmo y acceder a contenido estructurado desde cualquier lugar.</p>
+        </div>
+        <div class="card">
+          <h3>Método BIOGEN21</h3>
+          <p>Un programa holístico con un camino claro de 21 pasos basado en evidencia. Diseñado para que cada participante avance con intención y vaya recibiendo la información pertinente paso a paso.</p>
+        </div>
+        <div class="card">
+          <h3>Sesiones 1 a 1</h3>
+          <p>Sesiones personalizadas conmigo para que puedas recibir acompañamiento directo, resolver dudas y adaptar las recomendaciones a tu caso real. Cada cliente puede acceder por separado y recibir materiales propios.</p>
+        </div>
+      </div>
+      <div class="card" style="background: rgba(212,179,95,.08); border-color: rgba(212,179,95,.2);">
+        <h3>Configuración guardada</h3>
+        <p>Esta página ya está guardada en <code>web-breafitt.html</code>. Si quieres avanzar en la configuración, edita los textos de cada servicio aquí mismo y luego guarda el archivo. Puedo ayudarte a subirla a una plataforma gratuita cuando quieras.</p>
+      </div>
+    </section>
+
+    <section id="gallery" class="section reveal">
+      <div class="section-title">Galería</div>
+      <div class="section-header"><h2>Fotos de Instagram</h2></div>
+      <div class="card">
+        <p style="color: var(--muted);">No se descargaron imágenes de posts. Sube tus fotos favoritas a <code>assets/instagram/</code> para que esta galería se complete automáticamente.</p>
+      </div>
+    </section>
+
+    <section id="metrics" class="section reveal">
+      <div class="section-title">Métricas</div>
+      <div class="section-header"><h2>Estadísticas del perfil</h2></div>
+      <div class="stats-panel">
+        <div class="metric-card"><strong>323</strong><span>Publicaciones</span></div>
+        <div class="metric-card"><strong>323</strong><span>Seguidores</span></div>
+        <div class="metric-card"><strong>323</strong><span>Seguidos</span></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <div class="section-title">Contacto</div>
+      <div class="section-header"><h2>Conecta con Tamara</h2></div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Instagram</h3>
+          <p><a href="https://www.instagram.com/breafitt/" target="_blank">@breafitt</a></p>
+        </div>
+        <div class="contact-card">
+          <h3>Link actual</h3>
+          <p><a href="https://about.meta.com/" target="_blank">about.meta.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer reveal">
+      <div>© ${new Date().getFullYear()} Tamara Brea · Web generada desde Instagram</div>
+      <div><a href="https://www.instagram.com/breafitt/" target="_blank">@breafitt</a></div>
+    </footer>
+  </main>
+
+  <script>
+    // Reveal on scroll
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+    revealElements.forEach((el) => observer.observe(el));
+
+    // Edit mode
+    const editToggle = document.createElement('button');
+    editToggle.className = 'edit-toggle';
+    editToggle.textContent = '✎';
+    editToggle.title = 'Editar contenido';
+    document.body.appendChild(editToggle);
+
+    const editPanel = document.createElement('div');
+    editPanel.className = 'edit-panel';
+    document.body.appendChild(editPanel);
+
+    const contentData = {
+      ebook: {
+        title: 'eBooks',
+        desc: 'Guías prácticas y descargables para optimizar energía, nutrición y biohacking. Ideal para personas que quieren aprender a su propio ritmo y acceder a contenido estructurado desde cualquier lugar.'
+      },
+      biogen21: {
+        title: 'Método BIOGEN21',
+        desc: 'Un programa holístico con un camino claro de 21 pasos basado en evidencia. Diseñado para que cada participante avance con intención y vaya recibiendo la información pertinente paso a paso.'
+      },
+      sesiones: {
+        title: 'Sesiones 1 a 1',
+        desc: 'Sesiones personalizadas conmigo para que puedas recibir acompañamiento directo, resolver dudas y adaptar las recomendaciones a tu caso real. Cada cliente puede acceder por separado y recibir materiales propios.'
+      }
+    };
+
+    // Load from localStorage
+    const saved = localStorage.getItem('tamaraContent');
+    if (saved) {
+      Object.assign(contentData, JSON.parse(saved));
+    }
+
+    function renderEditPanel() {
+      editPanel.innerHTML = `
+        <div class="edit-modal">
+          <h2>Edita tu contenido</h2>
+          <div class="edit-field">
+            <label>eBooks - Descripción</label>
+            <textarea id="ebook-desc">${contentData.ebook.desc}</textarea>
+          </div>
+          <div class="edit-field">
+            <label>BIOGEN21 - Descripción</label>
+            <textarea id="biogen21-desc">${contentData.biogen21.desc}</textarea>
+          </div>
+          <div class="edit-field">
+            <label>Sesiones 1 a 1 - Descripción</label>
+            <textarea id="sesiones-desc">${contentData.sesiones.desc}</textarea>
+          </div>
+          <div class="edit-actions">
+            <button class="save">Guardar cambios</button>
+            <button class="close">Cerrar</button>
+          </div>
+        </div>
+      `;
+
+      editPanel.querySelector('.save').addEventListener('click', () => {
+        contentData.ebook.desc = document.getElementById('ebook-desc').value;
+        contentData.biogen21.desc = document.getElementById('biogen21-desc').value;
+        contentData.sesiones.desc = document.getElementById('sesiones-desc').value;
+        localStorage.setItem('tamaraContent', JSON.stringify(contentData));
+        updatePage();
+        editPanel.classList.remove('open');
+        alert('✓ Cambios guardados automáticamente');
+      });
+
+      editPanel.querySelector('.close').addEventListener('click', () => {
+        editPanel.classList.remove('open');
+      });
+
+      editPanel.addEventListener('click', (e) => {
+        if (e.target === editPanel) editPanel.classList.remove('open');
+      });
+    }
+
+    function updatePage() {
+      const services = document.querySelectorAll('section:nth-of-type(3) .card');
+      if (services[0]) services[0].querySelector('p').textContent = contentData.ebook.desc;
+      if (services[1]) services[1].querySelector('p').textContent = contentData.biogen21.desc;
+      if (services[2]) services[2].querySelector('p').textContent = contentData.sesiones.desc;
+    }
+
+    editToggle.addEventListener('click', () => {
+      renderEditPanel();
+      editPanel.classList.add('open');
+    });
+
+    // Init
+    updatePage();
+  </script>
+</body>
+</html>
